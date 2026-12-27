@@ -9,21 +9,21 @@
 - 公式：行内 `$...$`、块级 `$$...$$` 与 `math` 代码块保持英文 LaTeX 原样。
 
 ## 教材正文（01-教材/）
-- `01-教材/Strang_LaLFD_part001_p001-050.md` — 正文双语译文 — p1–50，1558 行，8 图
-- `01-教材/Strang_LaLFD_part002_p051-100.md` — 正文双语译文 — p51–100，3393 行，12 图
-- `01-教材/Strang_LaLFD_part003_p101-150.md` — 正文双语译文 — p101–150，4283 行，7 图
-- `01-教材/Strang_LaLFD_part004_p151-200.md` — 正文双语译文 — p151–200，3743 行，4 图
-- `01-教材/Strang_LaLFD_part005_p201-250.md` — 正文双语译文 — p201–250，2529 行，15 图
-- `01-教材/Strang_LaLFD_p251-264.md` — 正文双语译文 — p251–264，656 行，9 图
-- `01-教材/Strang_LaLFD_p264-322.md` — 正文双语译文 — p264–322，2853 行，9 图
-- `01-教材/Strang_LaLFD_p322-371.md` — 正文双语译文 — p322–371，1961 行，18 图
-- `01-教材/Strang_LaLFD_p370-417.md` — 正文双语译文 — p370–417，1589 行，11 图
-- `01-教材/Strang_LaLFD_p418-419_appendix.md` — 附录双语译文 — p418–419，278 行，0 图
-- `01-教材/Strang_LaLFD_part001_p001-050_bilingual_render.pdf` — part001 的排版渲染（非原书） — p1–50
-- `01-教材/Strang_LaLFD_part002_p051-100_bilingual_render.pdf` — part002 的旧排版渲染（147 页，非原书） — p51–100
-- `01-教材/Strang_LaLFD_part002_p051-100-auto.pdf` — part002 的 2026-11 重排稿（163 页，与上一份正文约 98% 重合，非原书） — p51–100
-- `01-教材/Strang_LaLFD_part004_p151-200_bilingual_render.pdf` — part004 的排版渲染（非原书） — p151–200
-- 合计 10 md、22,843 行、93 图；译文覆盖 p1–419。
+- `01-教材/Strang_LaLFD_part001_p001-045.md` — 正文双语译文 — p1–45，1829 行，9 图
+- `01-教材/Strang_LaLFD_part002_p046-095.md` — 正文双语译文 — p46–95，5269 行，14 图
+- `01-教材/Strang_LaLFD_part003_p096-146.md` — 正文双语译文 — p96–146，4333 行，7 图
+- `01-教材/Strang_LaLFD_part004_p147-197.md` — 正文双语译文 — p147–197，3793 行，4 图
+- `01-教材/Strang_LaLFD_part005_p198-248.md` — 正文双语译文 — p198–248，2583 行，15 图
+- `01-教材/Strang_LaLFD_p249-262.md` — 正文双语译文 — p249–262，670 行，9 图
+- `01-教材/Strang_LaLFD_p263-320.md` — 正文双语译文 — p263–320，2975 行，9 图
+- `01-教材/Strang_LaLFD_p325-369.md` — 正文双语译文 — p325–369，2012 行，18 图
+- `01-教材/Strang_LaLFD_p375-415.md` — 正文双语译文 — p375–415，1711 行，11 图
+- `01-教材/Strang_LaLFD_p418-419_appendix.md` — 附录双语译文 — p418–419，280 行，0 图
+- `01-教材/Strang_LaLFD_part001_p001-045_bilingual_render.pdf` — part001 的排版渲染（非原书） — p1–45
+- `01-教材/Strang_LaLFD_part002_p046-095_bilingual_render.pdf` — part002 的旧排版渲染（147 页，非原书） — p46–95
+- `01-教材/Strang_LaLFD_part002_p046-095-auto.pdf` — part002 的 2026-11 重排稿（163 页，与上一份正文约 98% 重合，非原书） — p46–95
+- `01-教材/Strang_LaLFD_part004_p147-197_bilingual_render.pdf` — part004 的排版渲染（非原书） — p147–197
+- 合计 10 md、25,455 行、96 图；译文覆盖 p1–419。
 - 未收录：p420–432 是 Index of Authors / Index / Index of Symbols，属检索工具，译成中文会破坏检索顺序，故不译。
 
 ## 习题与题解（04-题目/）

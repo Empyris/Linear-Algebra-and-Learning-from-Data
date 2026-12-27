@@ -23,22 +23,22 @@ Gilbert Strang, *Linear Algebra and Learning from Data*, Wellesley-Cambridge Pre
 
 | 文件名 | 覆盖书页 | 行数 | 内嵌图数 |
 | --- | --- | --- | --- |
-| `Strang_LaLFD_part001_p001-050.md` | p1–50 | 1558 | 8 |
-| `Strang_LaLFD_part002_p051-100.md` | p51–100 | 3393 | 12 |
-| `Strang_LaLFD_part003_p101-150.md` | p101–150 | 4283 | 7 |
-| `Strang_LaLFD_part004_p151-200.md` | p151–200 | 3743 | 4 |
-| `Strang_LaLFD_part005_p201-250.md` | p201–250 | 2529 | 15 |
-| `Strang_LaLFD_p251-264.md` | p251–264 | 656 | 9 |
-| `Strang_LaLFD_p264-322.md` | p264–322 | 2853 | 9 |
-| `Strang_LaLFD_p322-371.md` | p322–371 | 1961 | 18 |
-| `Strang_LaLFD_p370-417.md` | p370–417 | 1589 | 11 |
-| `Strang_LaLFD_p418-419_appendix.md` | p418–419 | 278 | 0 |
+| `Strang_LaLFD_part001_p001-045.md` | p1–45 | 1829 | 9 |
+| `Strang_LaLFD_part002_p046-095.md` | p46–95 | 5269 | 14 |
+| `Strang_LaLFD_part003_p096-146.md` | p96–146 | 4333 | 7 |
+| `Strang_LaLFD_part004_p147-197.md` | p147–197 | 3793 | 4 |
+| `Strang_LaLFD_part005_p198-248.md` | p198–248 | 2583 | 15 |
+| `Strang_LaLFD_p249-262.md` | p249–262 | 670 | 9 |
+| `Strang_LaLFD_p263-320.md` | p263–320 | 2975 | 9 |
+| `Strang_LaLFD_p325-369.md` | p325–369 | 2012 | 18 |
+| `Strang_LaLFD_p375-415.md` | p375–415 | 1711 | 11 |
+| `Strang_LaLFD_p418-419_appendix.md` | p418–419 | 280 | 0 |
 
-合计 10 个 md、22,843 行、93 张内嵌图；图全部 base64 内嵌在 md 里，仓库没有外部图片目录。
+合计 10 个 md、25,455 行、96 张内嵌图；图全部 base64 内嵌在 md 里，仓库没有外部图片目录。
 
-覆盖范围由文件名给出：`part001`–`part005` 是 p1–250 的 50 页切片，其后 4 个文件依次覆盖 p251–264、p264–322、p322–371、p370–417（相邻切片在 p264 与 p370–371 处有重叠页）。原书 434 页，译文覆盖 p1–419（含 p418–419 附录）。p420–432 是 Index of Authors / Index / Index of Symbols，属检索工具，译成中文会破坏检索顺序，故不译。
+覆盖范围由文件名给出：`part001`–`part005` 是 p1–250 的 50 页切片，其后 4 个文件依次覆盖 p249–262、p263–320、p325–369、p375–415（相邻切片在 p264 与 p370–371 处有重叠页）。原书 434 页，译文覆盖 p1–419（含 p418–419 附录）。p420–432 是 Index of Authors / Index / Index of Symbols，属检索工具，译成中文会破坏检索顺序，故不译。
 
-排版 PDF 共 4 个，都是 md 的渲染物（不是原书扫描）：`part001`、`part002`、`part004` 各一份 `*_bilingual_render.pdf`，另有 part002 的 `Strang_LaLFD_part002_p051-100-auto.pdf` —— 后者是 2026-11 由 `md2pdf-norm.md` 重排的版本（163 页；旧的 `_bilingual_render.pdf` 147 页），两版正文文字约 98% 重合，属同一译文的两代排版，两版都保留。
+排版 PDF 共 4 个，都是 md 的渲染物（不是原书扫描）：`part001`、`part002`、`part004` 各一份 `*_bilingual_render.pdf`，另有 part002 的 `Strang_LaLFD_part002_p046-095-auto.pdf` —— 后者是 2026-11 由 `md2pdf-norm.md` 重排的版本（163 页；旧的 `_bilingual_render.pdf` 147 页），两版正文文字约 98% 重合，属同一译文的两代排版，两版都保留。
 
 ## 习题课详解（`04-题目/`）
 

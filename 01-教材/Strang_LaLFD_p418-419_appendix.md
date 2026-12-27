@@ -88,7 +88,7 @@
 
 ### Deep learning software（深度学习软件）
 
-第六类标着 *see also page 374*（另见书页 374）——那一页落在本仓 `Strang_LaLFD_p370-417.md` 的覆盖区间内，正文已列过深度学习软件。原书这里四行，按语言分组。
+第六类标着 *see also page 374*（另见书页 374）——那一页落在本仓 `Strang_LaLFD_p375-415.md` 的覆盖区间内，正文已列过深度学习软件。原书这里四行，按语言分组。
 
 | 任务 | 来源 |
 |---|---|
@@ -277,4 +277,4 @@ C\ \text{has}\ mr\ \text{parameters}\qquad R\ \text{has}\ nr-r^{2}\ \text{parame
 >
 > 读法：$20$ 个 entry（元素）的自由度被 $40$ 个 $3\times3$ minor（个数为 $C(5,3)\times C(4,3)=10\times4$）削掉 $6$ 维，余 $14$；那个 $6$ 就是 $(m-r)(n-r)=3\times2$，正是左零空间与零空间两块。SVD 侧的 $7+5+2$、$CR$ 侧的 $10+4$，两条独立的路都落到 $14$。这个维数在 $A$ 的每一点上都一样，只要那一点的 rank（秩）恰为 $r$；rank（秩）一旦掉落，集合就跳到更低的那一层——所以数参数时必须把「rank（秩）恰为 $r$」钉死，否则数的是另一个集合的维数。
 >
-> 最后把它挂回本仓。$A=CR$ 的精确陈述与证明在 `Strang_LaLFD_part001_p001-050.md` 的 `### The Factorization $A=CR$（分解 $A=CR$）` 一节（该文件 line 386 起），那里 $R$ 被钉成删零行的 rref（行简化阶梯形），pivot column（主元列）上组成 $I_r$——与本页「$R$ 含 identity matrix（单位矩阵），不是自由的」是同一句话；同文件 line 430 的译者注把 $A=CR$ 定位成「定义 rank 的那一层」，本页的 $(m+n-r)r$ 正是给这一层补上它的维数。18.06 的对应位置是四个基本子空间与 rank-nullity（秩-零化度）那一讲：$r$、$m-r$、$n-r$ 这三个数在四个 subspace（子空间）上被数了两遍，本页只是把它们相乘再移项。
+> 最后把它挂回本仓。$A=CR$ 的精确陈述与证明在 `Strang_LaLFD_part001_p001-045.md` 的 `### The Factorization $A=CR$（分解 $A=CR$）` 一节（该文件 line 386 起），那里 $R$ 被钉成删零行的 rref（行简化阶梯形），pivot column（主元列）上组成 $I_r$——与本页「$R$ 含 identity matrix（单位矩阵），不是自由的」是同一句话；同文件 line 430 的译者注把 $A=CR$ 定位成「定义 rank 的那一层」，本页的 $(m+n-r)r$ 正是给这一层补上它的维数。18.06 的对应位置是四个基本子空间与 rank-nullity（秩-零化度）那一讲：$r$、$m-r$、$n-r$ 这三个数在四个 subspace（子空间）上被数了两遍，本页只是把它们相乘再移项。
