@@ -1170,7 +1170,7 @@ Statement 4：$A$ 和 $B$ 有 rank（秩） $r$。$A^TA$ 和 $BB^T$ 有 rank $r$
 
 **11.** 对于 $\mathbb{R}^{10}$ 中 dimensions（维数）为 2 和 7 的 subspaces（子空间）$S$ 和 $T$：(i) $S\cap T=\{所有同时在 S 与 T 里的向量\}$ 可能的维数？ (ii) $S+T=\{s+t:\ s\in S,\ t\in T\}$ 可能的维数？ (iii) $S^\perp=\{所有与 S 中每个向量都 perpendicular（垂直）的 \mathbb{R}^{10} 向量\}$ 的维数？
 
-> <span style="color:#1e8449;">[note]</span> **一句话**：$\operatorname{rank}(AB)$ 的上界来自「像变小」，下界是 Sylvester 不等式，取等号当且仅当两个 kernel 的交只有零向量。</span>
+> <span style="color:#1e8449;">[note]</span> **一句话**：$\operatorname{rank}(AB)$ 的上界来自「像变小」，下界是 Sylvester 不等式，取等号当且仅当两个 kernel 的交只有零向量。
 >
 > **为什么**：rank（秩）(AB) 与 rank(A+B) 的界、以及等号条件。这里说的 rank（秩），在人类知识里是"一个线性映射能保留多少维信息"的度量：$A:\mathbb{R}^{n}\to\mathbb{R}^{m}$ 把 $n$ 维的 source（源）压成 $r$ 维的像，$r$ 就是 rank（秩），$n-r$ 是被压掉的 nullity（零化度）。下面两条不等式不是两个孤立事实，而是"复合映射的像不会变大"与"子空间的和不会膨胀"两句话的代数写法。
 > 
@@ -1195,7 +1195,7 @@ Statement 4：$A$ 和 $B$ 有 rank（秩） $r$。$A^TA$ 和 $BB^T$ 有 rank $r$
 > 跨课程：这条定理在 Strang 18.06 的 §3.5（rank 与四个子空间）里是主线推论；在 6.042J 里对应一句更朴素的话——函数复合的像集只会变小，$\operatorname{Im}(f\circ g)\subseteq\operatorname{Im}(f)$，这里的 $\operatorname{rank}(AB)\le\operatorname{rank}(A)$ 就是它在 vector space（向量空间）上的同构版；Thomson 实分析里同一件事以第一同构定理出现，$\dim V=\dim\ker T+\dim\operatorname{Im}T$ 正是本注反复用的 rank-nullity（秩-零化度定理）。CLRS 6.006 里没有直接对应，最接近的是矩阵链乘法的动态规划，那里用到的是同一套"维数决定代价"的记账法。下一个该拿下的是 $\operatorname{rank}(A^{T}A)=\operatorname{rank}(A)$，因为最小二乘、正规方程、PCA 的协方差矩阵都从它出发。
 
 ---
-> <span style="color:#1e8449;">[note]</span> **一句话**：五种 factorizations（分解）是同一句 $A=\sum_k u_kv_k^T$ 在不同程度上强制两侧向量正交的五个出口。</span>
+> <span style="color:#1e8449;">[note]</span> **一句话**：五种 factorizations（分解）是同一句 $A=\sum_k u_kv_k^T$ 在不同程度上强制两侧向量正交的五个出口。
 >
 > **为什么**（译者注：五张分解是一张用正交性换适用范围的价目表）：这五种 factorizations（分解） 不是五个彼此无关的小技巧，而是同一句 $A=\sum_k u_kv_k^T$（写成外积和）在不同程度上强制「两侧的向量正交」所得到的五个出口。价目表只有一列：在哪一侧让步，换回什么。
 > - $A=CR$：**零正交**。$C$ 就是 $A$ 的 pivot columns（主元列）原样搬过去，$R$ 是 rref（简化行阶梯形）的非零行，两者都不正交。它换回的不是数值精度，而是 rank（秩） 的证书：取一个 $4\times3$、rank $r=2$ 的矩阵实测，$C$ 是 $4\times2$、$R$ 是 $2\times3$，一共 $14$ 个数，比 $A$ 自己的 $12$ 个数还多 —— 所以 $CR$ 从来不是 compression（压缩存储），它证明的是「这 $12$ 个数只由 $2$ 条独立信息生成」。§I.1 的 Column Rank = Row Rank 正是用 $C$ 的列独立加 $R$ 的行独立拼出来的。那个例子等会儿还要用：四行是 $(1,0,-6)$、$(1,1,-3)$、$(0,1,3)$、$(2,1,-9)$，rref（行简化阶梯形） 的非零行是 $(1,0,-6)$ 与 $(0,1,3)$，第三列确实是前两列的坐标 $-6$ 与 $3$ 的组合。看清楚了：$R$ 存的是坐标而不是数据，所以它压不动体积，$14$ 比 $12$ 多出来的那两个数就是坐标的代价。
