@@ -185,21 +185,59 @@ $Ax$ 是矩阵 $A$ 的 columns（列）的一个 linear combination（线性组�
 
 但它并没有填满整个 3-dimensional space（三维空间）$\mathbb{R}^3$。
 
-> <span style="color:#1e8449;font-weight:bold;">[note] 为什么列视角是全书第一原理：</span> 矩阵乘法有两种算法，而只有一种给出了这本书后面每一页的动机。row-dot-column（行点列）把 $Ax$ 看成 $m$ 个 inner product（内积）并排，它回答「怎么算最省事」；column combination（列的组合）把 $Ax$ 看成 $n$ 个 columns（列）按 $x$ 加权后相加，它回答「$A$ 到底是什么」。后者才是这门学科的 source（源头）：$A$ 的 columns（列）是 $\mathbb{R}^m$ 中的向量，$x$ 只是配给它们的 coefficient（系数）。
-> 
-> 完整形式只有一行：$Ax=\sum_{j=1}^{n}x_ja_j$，其中 $a_j$ 是 $A$ 的第 $j$ 个 column（列）。于是「$Ax=b$ 有 solution（解）」被翻译成一个 membership（归属）问题：$b\in C(A)$，即 $b$ 落在那些 columns（列）的 span（张成）里。这个翻译没有信息损失，但它把「方程组」换成了「一个点落在一个几何对象里」；后面关于 rank（秩）、dimension（维数）、projection（投影）的每一句话都从这个换位起步。顺带记下两个尺寸：$x$ 的维数是 $n$ 而 $b$ 的维数是 $m$，这两个数不必相等 —— rectangular（长方形的）矩阵在本书里是常态而非例外，所以「方程个数」与「未知数个数」从一开始就不该被期待对齐。
-> 
-> 两种算法的等价是逐字的。取书中 $A$ 的两个 columns（列）$a_1=(2,2,3)$、$a_2=(3,4,7)$ 与 $x=(1,2)$，实测 $Ax=\begin{bmatrix}8\\10\\17\end{bmatrix}$ 与 $1\cdot a_1+2\cdot a_2$ 完全相同，都是 $(8,10,17)$。差别在 $x$ 的角色。row view（行视角）里 $x$ 是 unknown（未知量），每行给一个 constraint（约束），$m$ 个超平面求交；column view（列视角）里 $x$ 是 recipe（配方），$A$ 是原料清单，问题变成「这些原料能不能配出 $b$」。前一种视角让你以为方程越多越难解，后一种视角告诉你反话：方程越多，$b$ 越容易被挤出那个 plane（平面）。
-> 
-> 用同一个 $b=(1,1,1)$ 把这件事算成数。$a_1,a_2$ 张成的 plane（平面）的 normal（法向量）是 $n=a_1\times a_2=(2,-5,2)$，实测 $n\cdot a_1=n\cdot a_2=0$、$n\cdot b=-1$，所以 $b$ 不在 plane（平面）里 —— 不可解不是一次消元事故，而是一个投影不为零。把它量化：$\|Ax-b\|$ 的最小值等于 $|n\cdot b|/\|n\|=1/\sqrt{33}=0.17408$，对应的 least squares（最小二乘）解是 $x=(28/33,-7/33)=(0.84848,-0.21212)$，residual（残差）$Ax-b=(0.06061,-0.15152,0.06061)$ 恰好平行于 $n$。缺的那一块，就是 $b$ 在 normal direction（法向）上的分量。
-> 
-> 反过来问：把「$x$ 跑遍整个 $\mathbb{R}^n$」这次量词删掉，会塌成什么？把 $x$ 限制在 $\mathbb{R}^n_{\ge0}$，$C(A)$ 就从 subspace（子空间）塌成 cone（锥），可解性不再由 rank（秩）决定：$a_1=(1,0)$、$a_2=(0,1)$ 配 $b=(-1,-1)$，rank（秩）仍是 $2$，但 $b$ 不在 cone（锥）里。此时判据换成 Farkas lemma（法卡斯引理）：$b$ 不在 cone（锥）中，当且仅当存在 $y$ 使每个 $y\cdot a_j\ge0$ 而 $y\cdot b<0$ —— 这正是 linear programming（线性规划）弱对偶的几何形态。一行改动，付掉的是整条免费的「$Ax=b$ 可解 $\iff b\in C(A)$」。
-> 
-> 跨课程：Strang 18.06 第一讲把 column picture（列图）与 row picture（行图）并排画在同一块黑板上，$Ax=b$ 的两个画法各占一半；CSAPP 第 6 章则把这件事变成性能数字：$n\times n$ 的 double（双精度浮点）矩阵按 row-major（行主序）存放时，取一列要跨 $8n$ 字节的 stride（步长），$n=1000$ 时是 $8000$ 字节，一条 $64$ 字节的 cache line 只用得上 $8$ 字节，利用率 $12.5\%$；而 row-dot-column（行点列） 的顺序扫描几乎全命中。同一条公式，两种读法在 cache 上差一个数量级。
-> 
-> 历史坐标：把矩阵当线性映射、把 image（像）当子空间，是 20 世纪抽象代数定型之后的事 —— Halmos 的 *Finite-Dimensional Vector Spaces*（1958 年第 2 版）已经以此为主线。而把 column picture（列图）放在教材第一页、并明说「别用 dot product（点积）去理解」，是 Strang 自己的教学选择；他在 1993 年 *American Mathematical Monthly* 100(9):848--855 的短文里用同一张图讲完四个 subspace（子空间），那篇就是本节的祖先（卷期页码已核实）。
-> 
-> 落点：一旦承认 $Ax$ 是 columns（列）的 combination（组合），「所有 combination（组合）填满了什么」就自然升格成一个 subspace（子空间），而「填不满」的四个等级 —— 点、线、面、整个空间 —— 正是 rank（秩）的雏形。这也是为什么下一小节讨论 column space（列空间）时，第一个问题就是「它有多大」。
+> <span style="color:#1e8449;font-weight:bold;">[note] 为什么列视角是全书第一原理：</span>
+>
+> **一句话**
+> 矩阵乘法有两种算法。
+> 而只有一种给出了这本书后面每一页的动机。
+> row-dot-column（行点列）把 $Ax$ 看成 $m$ 个 inner product（内积）并排，它回答「怎么算最省事」。
+> column combination（列的组合）把 $Ax$ 看成 $n$ 个 columns（列）按 $x$ 加权后相加，它回答「$A$ 到底是什么」。
+> 后者才是这门学科的 source（源头）：$A$ 的 columns（列）是 $\mathbb{R}^m$ 中的向量，$x$ 只是配给它们的 coefficient（系数）。
+>
+>
+> **为什么**
+> 完整形式只有一行：$Ax=\sum_{j=1}^{n}x_ja_j$，其中 $a_j$ 是 $A$ 的第 $j$ 个 column（列）。
+> 于是「$Ax=b$ 有 solution（解）」被翻译成一个 membership（归属）问题：$b\in C(A)$，即 $b$ 落在那些 columns（列）的 span（张成）里。
+> 这个翻译没有信息损失，但它把「方程组」换成了「一个点落在一个几何对象里」。
+> 后面关于 rank（秩）、dimension（维数）、projection（投影）的每一句话都从这个换位起步。
+> 顺带记下两个尺寸：$x$ 的维数是 $n$ 而 $b$ 的维数是 $m$，这两个数不必相等。
+> rectangular（长方形的）矩阵在本书里是常态而非例外。
+> 所以「方程个数」与「未知数个数」从一开始就不该被期待对齐。
+>
+>
+> **验算**
+> 两种算法的等价是逐字的。
+> 取书中 $A$ 的两个 columns（列）$a_1=(2,2,3)$、$a_2=(3,4,7)$ 与 $x=(1,2)$，实测 $Ax=\begin{bmatrix}8\\10\\17\end{bmatrix}$ 与 $1\cdot a_1+2\cdot a_2$ 完全相同，都是 $(8,10,17)$。
+> 差别在 $x$ 的角色。
+> row view（行视角）里 $x$ 是 unknown（未知量），每行给一个 constraint（约束），$m$ 个超平面求交。
+> column view（列视角）里 $x$ 是 recipe（配方），$A$ 是原料清单，问题变成「这些原料能不能配出 $b$」。
+> 前一种视角让你以为方程越多越难解，后一种视角告诉你反话：方程越多，$b$ 越容易被挤出那个 plane（平面）。
+>
+> 用同一个 $b=(1,1,1)$ 把这件事算成数。
+> $a_1,a_2$ 张成的 plane（平面）的 normal（法向量）是 $n=a_1\times a_2=(2,-5,2)$，实测 $n\cdot a_1=n\cdot a_2=0$、$n\cdot b=-1$，所以 $b$ 不在 plane（平面）里。
+> 不可解不是一次消元事故，而是一个投影不为零。
+> 把它量化：$\|Ax-b\|$ 的最小值等于 $|n\cdot b|/\|n\|=1/\sqrt{33}=0.17408$，对应的 least squares（最小二乘）解是 $x=(28/33,-7/33)=(0.84848,-0.21212)$，residual（残差）$Ax-b=(0.06061,-0.15152,0.06061)$ 恰好平行于 $n$。
+> 缺的那一块，就是 $b$ 在 normal direction（法向）上的分量。
+>
+>
+> **易错处**
+> 反过来问：把「$x$ 跑遍整个 $\mathbb{R}^n$」这次量词删掉，会塌成什么？
+> 把 $x$ 限制在 $\mathbb{R}^n_{\ge0}$，$C(A)$ 就从 subspace（子空间）塌成 cone（锥），可解性不再由 rank（秩）决定：$a_1=(1,0)$、$a_2=(0,1)$ 配 $b=(-1,-1)$，rank（秩）仍是 $2$，但 $b$ 不在 cone（锥）里。
+> 此时判据换成 Farkas lemma（法卡斯引理）：$b$ 不在 cone（锥）中，当且仅当存在 $y$ 使每个 $y\cdot a_j\ge0$ 而 $y\cdot b<0$。
+> 这正是 linear programming（线性规划）弱对偶的几何形态。
+> 一行改动，付掉的是整条免费的「$Ax=b$ 可解 $\iff b\in C(A)$」。
+>
+>
+> - 跨课程：Strang 18.06 第一讲把 column picture（列图）与 row picture（行图）并排画在同一块黑板上，$Ax=b$ 的两个画法各占一半；CSAPP 第 6 章则把这件事变成性能数字：$n\times n$ 的 double（双精度浮点）矩阵按
+>   row-major（行主序）存放时，取一列要跨 $8n$ 字节的 stride（步长），$n=1000$ 时是 $8000$ 字节，一条 $64$ 字节的 cache line 只用得上 $8$ 字节，利用率 $12.5\%$；而 row-dot-column（行点列） 的顺序扫描几乎全命中。
+>   同一条公式，两种读法在 cache 上差一个数量级。
+>
+> - 历史坐标：把矩阵当线性映射、把 image（像）当子空间，是 20 世纪抽象代数定型之后的事 —— Halmos 的 *Finite-Dimensional Vector Spaces*（1958 年第 2 版）已经以此为主线。
+>   而把 column picture（列图）放在教材第一页、并明说「别用 dot product（点积）去理解」，是 Strang 自己的教学选择；他在 1993 年 *American Mathematical Monthly* 100(9):848--855 的短文里用同一张图讲完四个 subspace（子空间），
+>   那篇就是本节的祖先（卷期页码已核实）。
+>
+> - 落点：一旦承认 $Ax$ 是 columns（列）的 combination（组合），「所有 combination（组合）填满了什么」就自然升格成一个 subspace（子空间），而「填不满」的四个等级 —— 点、线、面、整个空间 —— 正是 rank（秩）的雏形。
+>   这也是为什么下一小节讨论 column space（列空间）时，第一个问题就是「它有多大」。
 
 ### The Column Space（列空间）（新增导航，原书无此标题）
 
@@ -304,30 +342,70 @@ $Ax=0$ 要求 $x=(0,0,0)$。
 
 我们需要那些 ideas（想法）和那种 language（语言）来走得更远。
 
-> <span style="color:#1e8449;font-weight:bold;">[note] 列空间为什么必须与另外三个子空间一起出场：</span> column space（列空间）$C(A)$ 是 $A$ 的所有 columns（列）的一切 combination（组合）构成的集合，它是 $\mathbb{R}^m$ 的一个 subspace（子空间）。它可以单独定义，却不能单独使用：一旦你问「$Ax=b$ 有没有解」，答案要么用 $C(A)$ 说（$b$ 在不在里面），要么用 $N(A^T)$ 说（$b$ 是否垂直于每个满足 $A^Ty=0$ 的 $y$），而这两种说法靠一条 orthogonality（正交性）粘在一起。这就是 four fundamental subspaces（四个基本子空间）必须同时出场的原因。另外三个子空间的正式定义要到 §I.3（本文件 602--808 行）才出现，这里先把整张图摆出来。
-> 
+> <span style="color:#1e8449;font-weight:bold;">[note] 列空间为什么必须与另外三个子空间一起出场：</span>
+>
+> **一句话**
+> column space（列空间）$C(A)$ 是 $A$ 的所有 columns（列）的一切 combination（组合）构成的集合，它是 $\mathbb{R}^m$ 的一个 subspace（子空间）。
+> 它可以单独定义，却不能单独使用：一旦你问「$Ax=b$ 有没有解」。
+> 答案要么用 $C(A)$ 说（$b$ 在不在里面）。
+> 要么用 $N(A^T)$ 说（$b$ 是否垂直于每个满足 $A^Ty=0$ 的 $y$），而这两种说法靠一条 orthogonality（正交性）粘在一起。
+> 这就是 four fundamental subspaces（四个基本子空间）必须同时出场的原因。
+> 另外三个子空间的正式定义要到 §I.3（本文件 602--808 行）才出现，这里先把整张图摆出来。
+>
+>
+> **为什么**
 > 完整形式，设 $A$ 是 $m\times n$、rank（秩）为 $r$：
-> 
+>
 > - $C(A)=\{Ax:x\in\mathbb{R}^n\}\subseteq\mathbb{R}^m$，$N(A)=\{x:Ax=0\}\subseteq\mathbb{R}^n$，$C(A^T)\subseteq\mathbb{R}^n$，$N(A^T)=\{y:A^Ty=0\}\subseteq\mathbb{R}^m$；
 > - $\dim C(A)=\dim C(A^T)=r$，$\dim N(A)=n-r$，$\dim N(A^T)=m-r$；
 > - $C(A^T)\perp N(A)$ 且两者直和成 $\mathbb{R}^n$；$C(A)\perp N(A^T)$ 且两者直和成 $\mathbb{R}^m$（这两条直和由 §I.3 的 rank theorem 保证，不是这里的前提）；
 > - $Ax=b$ 有解 $\iff b\in C(A)\iff y\cdot b=0$ 对每个 $y\in N(A^T)$ 成立。
-> 
-> 最后一条不能靠「$C(A)$ 与 $N(A^T)$ 直和成 $\mathbb{R}^m$」来证，那句话与结论等价；正确的前提是 §I.3 的 rank theorem（秩定理）本身：它给出 $\dim C(A)=r$、$\dim N(A^T)=m-r$ 与两者的正交性，三者合起来才把直和分解合法化。直和一旦站住，验证只要两行：若 $A^Ty=0$ 而 $b=Ax$，则 $y\cdot b=y^TAx=(A^Ty)^Tx=0$；反过来若 $b$ 垂直于 $N(A^T)$，按直和把 $b$ 拆成 $b_1+b_2$（$b_1\in C(A)$、$b_2\perp C(A)$），于是 $A^Tb_2=0$ 即 $b_2\in N(A^T)$，而差 $b-b_1$ 又垂直于 $N(A^T)$，与自己垂直的向量只能是零。出处：教材 §I.3 Facts about Ranks 第 5 条，加上我补的消元论证 —— 对 $A$ 消元到 $R=\operatorname{rref}(A)$，pivot（主元）恰好 $r$ 个，pivot columns（主元列） 是 $C(A)$ 的 basis（基），$R$ 的非零行是 $C(A^T)$ 的 basis，两边数到同一个 $r$，两个 nullity（零化度） 于是只是减法。这条路径不用 inner product（内积），所以能反过来支撑那张直和图。
-> 
-> membership（归属）判定本身只是一个是非题，但它并不缺少否证手段：否定它同样有有限 certificate（证书）。消元到某一行落成 $0=c$（$c\neq0$）是一次证书；从 $N(A^T)$ 里取一个 $y$ 使 $y\cdot b\neq0$ 是另一次，后者只要一次 inner product（内积）就能复核，可挑的方向有 $m-r$ 个维度。判据与证书的差别，是「可陈述」与「可验证」的差别。
-> 
-> 用书中的三个矩阵实测。$A=\begin{bmatrix}2&3\\2&4\\3&7\end{bmatrix}$ 是 $3\times2$：rank（秩）$r=2$、$\dim N(A)=0$、$\dim N(A^T)=1$，$N(A^T)$ 由 $(2,-5,2)/\sqrt{33}=(0.34816,-0.87039,0.34816)$ 张成。对 $A^T$ 做 SVD（奇异值分解），即取 $A=U\Sigma V^T$ 的第三列 $u_3$，实测 $(0.3481553119,-0.8703882798,0.3481553119)$ 与它逐位相同，因为 $A$ 只有两个非零 singular values（奇异值）$9.52029$ 与 $0.60340$，第三个只能落在零空间里。$b=(1,1,1)$ 在这个方向上的投影是 $-0.174078$（恰为 $-1/\sqrt{33}$），于是不可解，最短距离正好是 $0.174078$。$A_2$ 把第三列换成 $a_1+a_2=(5,6,10)$：$r$ 仍是 $2$，$\dim N(A_2)$ 从 $0$ 变成 $1$，$\det A_2=0$；$A_3$ 把第三列换成 $(1,1,1)$：$r=3$，两个 nullity（零化度） 都归零，$\det A_3=-1$。同一张 $3\times3$ 表格，行列式是不是零，只取决于第三列有没有落进那个 dimension（维数）为 $2$ 的 plane（平面）。
-> 
-> 换个系数域，这张图就塌。若 $A$ 的 entry（元素）都是有理数且列在 $\mathbb{Q}$ 上 independent（如有理矩阵列满秩），$\{Ax:x\in\mathbb{Z}^n\}$ 才是 lattice（格），点与点之间有正的最小间距；一般情形它可以稠密：取 $A=(1,\sqrt2)^T$，集合 $\{m+n\sqrt2\}$ 在 $\mathbb{R}$ 里稠密，实测在 $|m|,|n|\le100$ 内相邻两点最小间隔是 $5.05\times10^{-3}$，放宽到 $|m|,|n|\le1000$ 就掉到 $3.59\times10^{-4}$，范围越大越密。可解性于是从消元的 $O(mn\min(m,n))$ 掉进 integer programming（整数规划），而后者是 Karp 在 1972 年那 21 个 NP-complete 问题里的一个。$C(A)$ 之所以能被一个数 $r$ 完全刻画，全靠 $\mathbb{R}$ 是 field（域），除法随时可用。
-> 
-> 历史坐标：$C(A)\perp N(A^T)$ 的内容比它的名字老得多 —— Fredholm 在 1903 年研究 integral equation（积分方程）时得到的 Fredholm alternative（二择一），把「要么可解、要么存在一个正交的障碍」变成分析学的标准工具；有限维版本则被 Strang 画成一张四个 block（区块）的图，并命名为 linear algebra（线性代数） 的 fundamental theorem（基本定理），见 *Amer. Math. Monthly* 100(9):848--855 (1993) 第 2 节（卷期页码已核实）。
-> 
-> 跨课程：Thomson 实分析里 $V/\ker T\cong\operatorname{im}T$ 是同一句话的无限维版本，作为 linear space（线性空间）它由第一同构定理恒成立、不需要任何拓扑；只有在 Banach 空间意义下要求这个同构是拓扑同构时，才需要 $\operatorname{im}T$ 闭（开映射定理），而处理不闭的情形正是 Fredholm 那一路的活儿。
-> 
-> CLRS 的图搜索把 $\mathbb{R}$ 换成 boolean semiring（布尔半环）：系数只能取 $0$ 或 $1$，加法是 OR。这时先要说清「span」指哪一种运算 —— 链 $1\to2\to3$ 的 adjacency matrix（邻接矩阵）$A$ 有三列，其 boolean span 只含 $\{\varnothing,\{0\},\{1\},\{0,1\}\}$，因为 OR 只会把列并起来，走不到两步之外；BFS 的 reachable set（可达集）$\{0,1,2\}$ 要的是 $C(A^*)$，$A^*$ 是 boolean 意义下的 transitive closure（传递闭包），实测它的非空列是 $\{0\}$ 与 $\{0,1\}$，读成「谁能到 $j$」。boolean 半环上的 span（张成） 与 $\mathbb{R}$ 上的 span 不是同一个运算，到达与「是某种组合」在这里也不是同一件事。
-> 
-> 落点：这张图的下一格是 $A=CR$。$C$ 收走 pivot columns（主元列），$R$ 记下坐标，于是 $C(A)$ 的 basis（基）从「从一堆列里挑出来的几个」变成「矩阵乘积的一侧」，rank（秩）也不再只是一个计数，而是两块矩阵的公共尺寸。
+> 最后一条不能靠「$C(A)$ 与 $N(A^T)$ 直和成 $\mathbb{R}^m$」来证，那句话与结论等价。
+> 正确的前提是 §I.3 的 rank theorem（秩定理）本身：它给出 $\dim C(A)=r$、$\dim N(A^T)=m-r$ 与两者的正交性，三者合起来才把直和分解合法化。
+> 直和一旦站住，验证只要两行：若 $A^Ty=0$ 而 $b=Ax$，则 $y\cdot b=y^TAx=(A^Ty)^Tx=0$。
+> 反过来若 $b$ 垂直于 $N(A^T)$，按直和把 $b$ 拆成 $b_1+b_2$（$b_1\in C(A)$、$b_2\perp C(A)$），于是 $A^Tb_2=0$ 即 $b_2\in N(A^T)$，而差 $b-b_1$ 又垂直于 $N(A^T)$，与自己垂直的向量只能是零。
+> 出处：教材 §I.3 Facts about Ranks 第 5 条，加上我补的消元论证。
+> 对 $A$ 消元到 $R=\operatorname{rref}(A)$，pivot（主元）恰好 $r$ 个，pivot columns（主元列） 是 $C(A)$ 的 basis（基），$R$ 的非零行是 $C(A^T)$ 的 basis。
+> 两边数到同一个 $r$，两个 nullity（零化度） 于是只是减法。
+> 这条路径不用 inner product（内积），所以能反过来支撑那张直和图。
+>
+> membership（归属）判定本身只是一个是非题，但它并不缺少否证手段：否定它同样有有限 certificate（证书）。
+> 消元到某一行落成 $0=c$（$c\neq0$）是一次证书。
+> 从 $N(A^T)$ 里取一个 $y$ 使 $y\cdot b\neq0$ 是另一次，后者只要一次 inner product（内积）就能复核，可挑的方向有 $m-r$ 个维度。
+> 判据与证书的差别，是「可陈述」与「可验证」的差别。
+>
+>
+> **验算**
+> 用书中的三个矩阵实测。
+> $A=\begin{bmatrix}2&3\\2&4\\3&7\end{bmatrix}$ 是 $3\times2$：rank（秩）$r=2$、$\dim N(A)=0$、$\dim N(A^T)=1$，$N(A^T)$ 由 $(2,-5,2)/\sqrt{33}=(0.34816,-0.87039,0.34816)$ 张成。
+> 对 $A^T$ 做 SVD（奇异值分解），即取 $A=U\Sigma V^T$ 的第三列 $u_3$，实测 $(0.3481553119,-0.8703882798,0.3481553119)$ 与它逐位相同，因为 $A$ 只有两个非零 singular values（奇异值）$9.52029$ 与 $0.60340$，第三个只能落在零空间里。
+> $b=(1,1,1)$ 在这个方向上的投影是 $-0.174078$（恰为 $-1/\sqrt{33}$），于是不可解，最短距离正好是 $0.174078$。
+> $A_2$ 把第三列换成 $a_1+a_2=(5,6,10)$：$r$ 仍是 $2$，$\dim N(A_2)$ 从 $0$ 变成 $1$，$\det A_2=0$。
+> $A_3$ 把第三列换成 $(1,1,1)$：$r=3$，两个 nullity（零化度） 都归零，$\det A_3=-1$。
+> 同一张 $3\times3$ 表格，行列式是不是零，只取决于第三列有没有落进那个 dimension（维数）为 $2$ 的 plane（平面）。
+>
+> 换个系数域，这张图就塌。
+> 若 $A$ 的 entry（元素）都是有理数且列在 $\mathbb{Q}$ 上 independent（如有理矩阵列满秩），$\{Ax:x\in\mathbb{Z}^n\}$ 才是 lattice（格），点与点之间有正的最小间距。
+> 一般情形它可以稠密：取 $A=(1,\sqrt2)^T$，集合 $\{m+n\sqrt2\}$ 在 $\mathbb{R}$ 里稠密。
+> 实测在 $|m|,|n|\le100$ 内相邻两点最小间隔是 $5.05\times10^{-3}$，放宽到 $|m|,|n|\le1000$ 就掉到 $3.59\times10^{-4}$，范围越大越密。
+> 可解性于是从消元的 $O(mn\min(m,n))$ 掉进 integer programming（整数规划），而后者是 Karp 在 1972 年那 21 个 NP-complete 问题里的一个。
+> $C(A)$ 之所以能被一个数 $r$ 完全刻画，全靠 $\mathbb{R}$ 是 field（域），除法随时可用。
+>
+>
+> **接回正文**
+> - 历史坐标：$C(A)\perp N(A^T)$ 的内容比它的名字老得多 —— Fredholm 在 1903 年研究 integral equation（积分方程）时得到的 Fredholm alternative（二择一），把「要么可解、要么存在一个正交的障碍」变成分析学的标准工具；
+>   有限维版本则被 Strang 画成一张四个 block（区块）的图，并命名为 linear algebra（线性代数） 的 fundamental theorem（基本定理），见 *Amer. Math. Monthly* 100(9):848--855 (1993) 第 2 节（卷期页码已核实）。
+>
+> - 跨课程：Thomson 实分析里 $V/\ker T\cong\operatorname{im}T$ 是同一句话的无限维版本，作为 linear space（线性空间）它由第一同构定理恒成立、不需要任何拓扑；只有在 Banach
+>   空间意义下要求这个同构是拓扑同构时，才需要 $\operatorname{im}T$ 闭（开映射定理），而处理不闭的情形正是 Fredholm 那一路的活儿。
+>
+> - CLRS 的图搜索把 $\mathbb{R}$ 换成 boolean semiring（布尔半环）：系数只能取 $0$ 或 $1$，加法是 OR。
+>   这时先要说清「span」指哪一种运算 —— 链 $1\to2\to3$ 的 adjacency matrix（邻接矩阵）$A$ 有三列，其 boolean span 只含 $\{\varnothing,\{0\},\{1\},\{0,1\}\}$，因为 OR 只会把列并起来，走不到两步之外；BFS 的 reachable set（可达集）$\{0,1,2\}$ 要的是 $C(A^*)$，$A^*$ 是 boolean 意义下的 transitive closure（传递闭包），
+>   实测它的非空列是 $\{0\}$ 与 $\{0,1\}$，读成「谁能到 $j$」。
+>   boolean 半环上的 span（张成） 与 $\mathbb{R}$ 上的 span 不是同一个运算，到达与「是某种组合」在这里也不是同一件事。
+>
+> - 落点：这张图的下一格是 $A=CR$。
+>   $C$ 收走 pivot columns（主元列），$R$ 记下坐标，于是 $C(A)$ 的 basis（基）从「从一堆列里挑出来的几个」变成「矩阵乘积的一侧」，rank（秩）也不再只是一个计数，而是两块矩阵的公共尺寸。
 
 <!-- page 018: 书页 4, §I.1 -->
 > <span style="color:#7f8c8d;"> p 4 ｜ §I.1</span>
@@ -401,21 +479,76 @@ C=\begin{bmatrix}1\\1\\1\end{bmatrix},\quad r=1
 
 矩阵的 rank（秩）就是其 column space（列空间）的 dimension（维数）。
 
-> <span style="color:#1e8449;font-weight:bold;">[note] 线性无关、零空间、主元列是同一件事：</span> 所谓 independent（线性无关），说的不是「这些向量看上去各走各的」，而是「同一个 $b$ 只有一种配方」。定义只有一行：$c_1a_1+\cdots+c_na_n=0$ 仅当 $c_1=\cdots=c_n=0$ 时成立。这一行的全部信息量，在于它把 existence（存在性）换成了 uniqueness（唯一性）—— 而唯一性在 6.042J 里早就有名字，叫 injection（单射）。
-> 
-> 定理（四个说法等价）：设 $A$ 是 $m\times n$ 的实矩阵，则 (i) $A$ 的 columns（列）independent（独立）；(ii) $N(A)=\{0\}$；(iii) $\operatorname{rank}(A)=n$；(iv) 每个 $b\in C(A)$ 的 representation（表示）唯一。证明如下，一步不缺（这套写法对照 Strang 的 *LaLFD* §I.2 与 Golub & Van Loan 的 *Matrix Computations* §2.4；两处章节号我都未能一手核实，手边没有原书，按通行引用写下）。(i)$\Leftrightarrow$(ii)：$Ax=0$ 逐字就是 columns（列）的一个 zero combination（零组合），而 $x=0$ 永远是解，independent（独立） 说的正是「除它以外一个都没有」，所以这两句是同一句话的两种标点。(ii)$\Rightarrow$(iv)：若 $Ax=b=Ay$，则 $A(x-y)=0$，由 (ii) 得 $x=y$。(iv)$\Rightarrow$(ii)：若 $x\ne0$ 而 $Ax=0$，则 $b=0$ 有两个 representation（表示），矛盾。
-> 
-> (ii)$\Rightarrow$(iii) 是唯一需要动手的一步。把 columns（列）按 pivot column（主元列）与 free column（自由列）分块，写成 $A=[A_P\ A_F]$，其中 $A_P$ 有 $r$ 列、列 independent（独立），并且张成 $C(A)$ —— 它就是一个 basis（基）。于是任给 $x_F$，右端 $-A_Fx_F$ 落在 $C(A)$ 里，方程 $A_Px_P=-A_Fx_F$ 既有解又唯一：有解，因为 $A_P$ 张成整个 $C(A)$；唯一，因为 $A_Pz=0$ 只能给出 $z=0$。所以 free variable（自由变量）的每个取值恰好配一个解。只要存在 free column（自由列），取 $x_F\ne0$ 就得到一个 $x\ne0$ 而 $Ax=0$，与 $N(A)=\{0\}$ 矛盾，故 $r=n$。(iii)$\Rightarrow$(ii)：$r=n$ 时消元后没有 free variable（自由变量），back substitution（回代）从末行往上把每个分量压成 $0$。$\square$
-> 
-> 补一句方法论。(ii)$\Rightarrow$(iv) 这种写法是 6.042J 逻辑与证明一章里反复使用的 uniqueness template（唯一性模板）：先假设两个对象都满足同一个条件，再推出这两个对象相等。整本书里凡是形如「解唯一」「分解唯一」的结论，收尾都是同一个动作，一个字的改动都不需要。
-> 
-> 例子与反例一起看。书中 Example 4 的 $A$ 有三列，第三列由前两列给出：$a_3=2a_1+2a_2$。实测 $A$ 的 singular values（奇异值）是 $10.94416$、$0.47479$、$0$，那个 $0$ 就是 dependent（相关）的指纹；零空间由 $(-2/3,-2/3,1/3)\propto(-2,-2,1)$ 张成，对应 $2a_1+2a_2-a_3=0$，秩 $r=2<n=3$，所以不 independent（独立）。反例取 $2\times3$ 的 $B=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$，实测 $r=2$，零空间由 $(1,-2,1)$ 张成。这不是巧合：$n>m$ 时必有 $r\le m<n$，free variable（自由变量）至少一个，任何这样的矩阵都不可能 independent。
-> 
-> 两条边界顺手记下，其中只有第二条是真前提。第一条是 $m\ge n$：上面那个 $B$ 说明方程比未知数少时无关必然失败；需要讲清的是，$m\ge n$ 只是 (i) 可能成立的必要条件，不是四等价定理的隐含前提：定理对 $m<n$ 照常成立，只是那时四句同时为假，而「假蕴含假」的等价关系依旧成立。第二条是 field（域）：把系数限制在 $\mathbb{Z}$，单个向量 $\{2\}$ 与 $\{1\}$ 在 $\mathbb{Q}$ 上都 independent（独立），但 $\{2\}$ 张不出 $1$，于是它有作 basis（基）的资格却没有作 basis（基）的事实 —— $\mathbb{Z}$ 上可逆的元素只有 $\pm1$，independent 这句判据还活着，span（张成）与 basis（基）已经死了。更狠的一刀是把 $\mathbb{R}$ 换成 $\mathbb{Z}/6\mathbb{Z}$：那里 $3\cdot2=0$ 而两个因子都不为零，判据却照样写得出来——拿非零的 $3$ 去乘 $[2]$ 得 $[0]$，直接判 $\{[2]\}$ 不 independent（独立）；零空间也仍是良定义的非平凡集合，$N([2])=\{[0],[3]\}$ 而不是 $\{[0]\}$。塌掉的不是判据、也不是零空间，而是 dimension（维数）那一整套：$\mathbb{Z}/6\mathbb{Z}$ 不是 field（域），「基的个数」不存在，rank（秩）作为列空间的维数无从定义，(iii) 立刻失去真假可言；若强行把 rank（秩） 定义成「无关列的个数」，它给出 $0\ne1$，(iii) 也假，四句于是同假——只是这样定义的 rank 已经不再满足 rank-nullity，(iii) 与 (ii) 的等价就靠不住了。这两条合起来说明：「无关」这个词之所以干净，全靠除法随时可用。
-> 
-> 跨课程：6.042J 的函数一节里，$f:X\to Y$ 是 injection（单射）的判据是 $f(x_1)=f(x_2)\Rightarrow x_1=x_2$；把 $f$ 取成 $T(x)=Ax$，这两行字与上面的 (ii)$\Rightarrow$(iv) 逐字同构，连证明都不用改（只多用一条：$T$ linear 保证 $T(x)-T(y)=T(x-y)$）。再进一步看本节那个构造：「按顺序扫列，凡不是前面 columns（列）的 combination（组合）就收下」，这是在贪心求 maximal independent set（极大无关组），而贪心在这里最优不是运气 —— independent（独立） 满足 exchange property（交换性质），构成一个 matroid（拟阵）。Whitney 在 1935 年 *American Journal of Mathematics* 57(3):509--533 把这组公理抽出来（卷期页码已核实），CLRS 里 Kruskal 的正确性证明用的正是同一条 matroid（拟阵）贪心定理，而 6.042J 的 Hall 定理就是这套「先用小的、再拿交换律把它换大」的想法在二分图匹配上的判据。所以 basis（基）不只属于线性代数，它是「能贪心」这件事的一般形状。
-> 
-> 落点：这一步之后，rank（秩）有了两副面孔 —— counting（计数）意义上的「independent columns（列）的个数」，与 dimension（维数）意义上的「$C(A)$ 的维数」。下一节 $A=CR$ 就是把这两副面孔缝在同一块布上的那一针：$C$ 收走 pivot columns（主元列），$R$ 记下其余各列怎样由它们表出。
+> <span style="color:#1e8449;font-weight:bold;">[note] 线性无关、零空间、主元列是同一件事：</span>
+>
+> **一句话**
+> 所谓 independent（线性无关），说的不是「这些向量看上去各走各的」，而是「同一个 $b$ 只有一种配方」。
+> 定义只有一行：$c_1a_1+\cdots+c_na_n=0$ 仅当 $c_1=\cdots=c_n=0$ 时成立。
+> 这一行的全部信息量，在于它把 existence（存在性）换成了 uniqueness（唯一性）。
+> 而唯一性在 6.042J 里早就有名字，叫 injection（单射）。
+>
+>
+> **怎么做**
+> 定理（四个说法等价）：设 $A$ 是 $m\times n$ 的实矩阵，则 (i) $A$ 的 columns（列）independent（独立）。
+> (ii) $N(A)=\{0\}$。
+> (iii) $\operatorname{rank}(A)=n$。
+> (iv) 每个 $b\in C(A)$ 的 representation（表示）唯一。
+> 证明如下，一步不缺（这套写法对照 Strang 的 *LaLFD* §I.2 与 Golub & Van Loan 的 *Matrix Computations* §2.4；两处章节号我都未能一手核实，手边没有原书，按通行引用写下）。
+> (i)$\Leftrightarrow$(ii)：$Ax=0$ 逐字就是 columns（列）的一个 zero combination（零组合），而 $x=0$ 永远是解，independent（独立） 说的正是「除它以外一个都没有」，所以这两句是同一句话的两种标点。
+> (ii)$\Rightarrow$(iv)：若 $Ax=b=Ay$，则 $A(x-y)=0$，由 (ii) 得 $x=y$。
+> (iv)$\Rightarrow$(ii)：若 $x\ne0$ 而 $Ax=0$，则 $b=0$ 有两个 representation（表示），矛盾。
+>
+> (ii)$\Rightarrow$(iii) 是唯一需要动手的一步。
+> 把 columns（列）按 pivot column（主元列）与 free column（自由列）分块，写成 $A=[A_P\ A_F]$，其中 $A_P$ 有 $r$ 列、列 independent（独立），并且张成 $C(A)$。
+> 它就是一个 basis（基）。
+> 于是任给 $x_F$，右端 $-A_Fx_F$ 落在 $C(A)$ 里，方程 $A_Px_P=-A_Fx_F$ 既有解又唯一：有解，因为 $A_P$ 张成整个 $C(A)$。
+> 唯一，因为 $A_Pz=0$ 只能给出 $z=0$。
+> 所以 free variable（自由变量）的每个取值恰好配一个解。
+> 只要存在 free column（自由列），取 $x_F\ne0$ 就得到一个 $x\ne0$ 而 $Ax=0$，与 $N(A)=\{0\}$ 矛盾，故 $r=n$。
+> (iii)$\Rightarrow$(ii)：$r=n$ 时消元后没有 free variable（自由变量），back substitution（回代）从末行往上把每个分量压成 $0$。
+> $\square$
+>
+> 补一句方法论。
+> (ii)$\Rightarrow$(iv) 这种写法是 6.042J 逻辑与证明一章里反复使用的 uniqueness template（唯一性模板）：先假设两个对象都满足同一个条件。
+> 再推出这两个对象相等。
+> 整本书里凡是形如「解唯一」「分解唯一」的结论，收尾都是同一个动作，一个字的改动都不需要。
+>
+>
+> **易错处**
+> 例子与反例一起看。
+> 书中 Example 4 的 $A$ 有三列，第三列由前两列给出：$a_3=2a_1+2a_2$。
+> 实测 $A$ 的 singular values（奇异值）是 $10.94416$、$0.47479$、$0$，那个 $0$ 就是 dependent（相关）的指纹。
+> 零空间由 $(-2/3,-2/3,1/3)\propto(-2,-2,1)$ 张成，对应 $2a_1+2a_2-a_3=0$，秩 $r=2<n=3$，所以不 independent（独立）。
+> 反例取 $2\times3$ 的 $B=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$，实测 $r=2$，零空间由 $(1,-2,1)$ 张成。
+> 这不是巧合：$n>m$ 时必有 $r\le m<n$，free variable（自由变量）至少一个，任何这样的矩阵都不可能 independent。
+>
+> 两条边界顺手记下，其中只有第二条是真前提。
+> 第一条是 $m\ge n$：上面那个 $B$ 说明方程比未知数少时无关必然失败。
+> 需要讲清的是，$m\ge n$ 只是 (i) 可能成立的必要条件，不是四等价定理的隐含前提：定理对 $m<n$ 照常成立。
+> 只是那时四句同时为假，而「假蕴含假」的等价关系依旧成立。
+> 第二条是 field（域）：把系数限制在 $\mathbb{Z}$，单个向量 $\{2\}$ 与 $\{1\}$ 在 $\mathbb{Q}$ 上都 independent（独立）。
+> 但 $\{2\}$ 张不出 $1$，于是它有作 basis（基）的资格却没有作 basis（基）的事实。
+> $\mathbb{Z}$ 上可逆的元素只有 $\pm1$，independent 这句判据还活着，span（张成）与 basis（基）已经死了。
+> 更狠的一刀是把 $\mathbb{R}$ 换成 $\mathbb{Z}/6\mathbb{Z}$：那里 $3\cdot2=0$ 而两个因子都不为零，判据却照样写得出来。
+> 拿非零的 $3$ 去乘 $[2]$ 得 $[0]$，直接判 $\{[2]\}$ 不 independent（独立）。
+> 零空间也仍是良定义的非平凡集合，$N([2])=\{[0],[3]\}$ 而不是 $\{[0]\}$。
+> 塌掉的不是判据、也不是零空间，而是 dimension（维数）那一整套：$\mathbb{Z}/6\mathbb{Z}$ 不是 field（域）。
+> 「基的个数」不存在，rank（秩）作为列空间的维数无从定义，(iii) 立刻失去真假可言。
+> 若强行把 rank（秩） 定义成「无关列的个数」，它给出 $0\ne1$，(iii) 也假，四句于是同假。
+> 只是这样定义的 rank 已经不再满足 rank-nullity，(iii) 与 (ii) 的等价就靠不住了。
+> 这两条合起来说明：「无关」这个词之所以干净，全靠除法随时可用。
+>
+>
+> **接回正文**
+> - 跨课程：6.042J 的函数一节里，$f:X\to Y$ 是 injection（单射）的判据是 $f(x_1)=f(x_2)\Rightarrow x_1=x_2$；把 $f$ 取成 $T(x)=Ax$，这两行字与上面的 (ii)$\Rightarrow$(iv) 逐字同构，连证明都不用改（只多用一条：$T$ linear 保证 $T(x)-T(y)=T(x-y)$）。
+>   再进一步看本节那个构造：「按顺序扫列，凡不是前面 columns（列）的 combination（组合）就收下」，这是在贪心求 maximal independent set（极大无关组），而贪心在这里最优不是运气 —— independent（独立） 满足 exchange
+>   property（交换性质），构成一个 matroid（拟阵）。
+>   Whitney 在 1935 年 *American Journal of Mathematics* 57(3):509--533 把这组公理抽出来（卷期页码已核实），CLRS 里 Kruskal 的正确性证明用的正是同一条 matroid（拟阵）贪心定理，而 6.042J 的 Hall
+>   定理就是这套「先用小的、再拿交换律把它换大」的想法在二分图匹配上的判据。
+>   所以 basis（基）不只属于线性代数，它是「能贪心」这件事的一般形状。
+>
+> - 落点：这一步之后，rank（秩）有了两副面孔 —— counting（计数）意义上的「independent columns（列）的个数」，与 dimension（维数）意义上的「$C(A)$ 的维数」。
+>   下一节 $A=CR$ 就是把这两副面孔缝在同一块布上的那一针：$C$ 收走 pivot columns（主元列），$R$ 记下其余各列怎样由它们表出。
 
 <!-- 原书 p5 无此小标题（译者所加）；原书直接是 "The matrix C connects to A by a third matrix R: A = CR." -->
 
@@ -463,27 +596,74 @@ $C$ 的 columns（列）的组合产生 $A$ 的 columns（列）。
 
 所有三个矩阵的 rank（秩）都是 $r=1$。
 
-> <span style="color:#1e8449;font-weight:bold;">[note] $A=CR$ 是「秩」的第一张身份证：</span> 这条注不谈压缩，只谈层级：$A=CR$ 站在定义 rank（秩）的那一层，往下到 $A=LU$、往上到 $A=U\Sigma V^T$，每一层各多买了什么。
-> 
-> 先说它回答的问题。一个 $m\times n$ 的矩阵有 $mn$ 个 entry（元素），但独立的方向只有 $r$ 个。$A=CR$ 把矩阵拆成两半：一半装方向，即 pivot columns（主元列）排成的 $C$；一半装坐标，即每一列相对这些方向的系数排成的 $R$。rank（秩） 的定义是「column space（列空间）的 dimension（维数）」，这个定义在 $CR$ 里第一次变成可算的对象：$C$ 的列数就是那个 dimension，而 $R$ 的行数把它又数了一遍。于是 $r$ 不再是一个只能靠消元数出来的计数，而是两块矩阵的公共尺寸 $(m\times r)(r\times n)$ —— 一个形状，不是一个数字。
-> 
-> 精确陈述如下。设 $A$ 为 $m\times n$、$r=\text{rank}(A)$，令 $R$ 是 $\text{rref}(A)$ 删去全零行后得到的 $r\times n$ 矩阵，再取 $A$ 中与 $R$ 的 pivot（主元） 列编号相同的那 $r$ 列、按原顺序排成 $m\times r$ 的 $C$，则 $A=CR$，且 $R$ 的 pivot 列（在 $R$ 内部）恰好组成 $I_r$ 的列。pivot（主元） 列不一定排在最前面，下面的反例里它们就是第 1 列与第 3 列。
-> 
-> 直觉是字母表与文稿。$C$ 的 $r$ 列是字母表，$R$ 的每一列是一篇用字母表写成的稿子：$R$ 第 $j$ 列第 $k$ 个数字，是 $A$ 第 $j$ 列在基向量 $c_k$ 上的坐标 —— 是坐标，不是「含有几个 $c_k$」。书中 Example 4 的 $R$ 第 3 列是 $(2,2)^T$，于是 $2c_1+2c_2=(8,6,2)^T$ 正是 $A$ 的第 3 列；我逐项复算过，$CR$ 与 $A$ 的最大偏差是 $0$。
-> 
-> 为什么 $C$ 必须是 pivot（主元） 列、$R$ 必须是删零行的 rref（行简化阶梯形）？两件事各管一半。$C$ 管「rank 不塌」：随便取前 $r$ 列就会塌。取三列依次为 $(1,2,1)^T$、$(2,4,2)^T$、$(3,7,4)^T$ 的 $A$，它的 rank（秩） 是 2，但前两列成比例，拿它们当 $C$ 只张成一条直线，而第 3 列不在这条直线上：我实测这两列的 rank 是 1，加上第 3 列后变 2，所以任何 $R^{\prime}$ 都救不回来。$R$ 管「坐标唯一」：若只要求存在某个 $R$ 使 $A=CR$，那 $C$ 可以整体乘 $c$、$R$ 整体除 $c$，坐标就不可读；把 $R$ 钉死为删零行的 rref（行简化阶梯形），pivot（主元） 列上的 $I_r$ 一举给出两件事 —— $C$ 的列 independent（独立），以及每列坐标的唯一数字。
-> 
-> 「$CR$ 不省存储」这件事，本节末尾那张价目表已经数过个数，这里只补它的判据：$C$ 与 $R$ 合起来 $(m+n)r$ 个数，只在 $r<mn/(m+n)$ 时少于 $mn$，$1000\times1000$ 时门槛是 $r<500$。所以 $CR$ 的价值不在省内存，而在把 rank（秩） 摆到台面上；真要靠低秩省存储，得做截断，那是 SVD 的事。
-> 
-> 把三个分解并排看，就是三层楼。$A=CR$ 在地下室：消元顺手就拿到，零额外代价，$C$ 的列不正交、$R$ 的行也不正交；要小心的是这份便宜有价格 —— $C$ 的列越接近 linear dependence（线性相关），$R$ 里的坐标就越大，而重建 $A$ 时的浮点误差会被 $\kappa(C)$（$C$ 的条件数）放大，列正交时这个因子是 $1$，列几乎相关时它可以任意大。$A=LU$ 在一楼：为求解服务，强制一侧单位下三角、一侧上三角，代价是要么假定不必行交换、要么多背一个 permutation（置换）$P$，约 $n^3/3$ 次运算。$A=U\Sigma V^T$ 在顶楼：两侧都 orthonormal（标准正交）、系数非负且降序，代价是两次正交化，换回 Eckart–Young 意义下的最优截断。三层都在写 $A=\sum_{k=1}^{r}(\text{rank one piece})$，差别只在 piece 有多干净：$CR$ 的 piece 是斜的，$LU$ 的 piece 是三角的，SVD 的 piece 是正交的。
-> 
-> 所以书中 §I.2 末尾列五种 factorization（分解）时没有 $CR$：那五种是 $A=LU$、$A=QR$、$S=Q\Lambda Q^T$、$A=X\Lambda X^{-1}$、$A=U\Sigma V^T$，每一种的因子里都装着 eigenvalue（特征值）或 singular value（奇异值）这类内部信息，而 $CR$ 只装着两样外部可见的东西：哪些列独立、坐标是多少。$S=Q\Lambda Q^T$ 之所以必须在这张表里，并且左边写成 $S$ 而不是 $A$，是因为它把「两侧同时正交」与「对称」一次性兑换：只有对称矩阵才有正交的 eigenvector（特征向量） 矩阵，$Q^{-1}=Q^T$ 才成立；写成一般的 $A$ 就不成立，写成 $X\Lambda X^{-1}$ 才是通例。
-> 
-> 史实坐标：行简化阶梯形来自 Gauss 的消元法，Jordan 在 1888 年给出连主元上方也清零的变体。Wilhelm Jordan（1842--1899）不是代数学家而是测地学家，那篇文章出自《Handbuch der Vermessungskunde》第 3 版，语境是测量平差 —— 观测值的最小二乘归算，不是微分方程；详细的史实考证见 Althoen 与 McLaughlin, *Amer. Math. Monthly* 94 (1987) 130--142。把 $CR$ 提为第一种 factorization（分解）、并用它一步证 rank theorem（秩定理）是 Strang 的教学选择。
-> 
-> 跨课程只说一句：这套东西在 Strang 18.06 里就是消元那几讲，pivot columns（主元列）、special solutions（特解）、$R=\text{rref}$ 都在那里；在 6.042J 里它就是「选一组基则每个元素有唯一坐标」，即坐标映射 $x\mapsto Cx$ 是 injection（单射），所以 $R$ 的列能被唯一读出。
-> 
-> 下一条注证 column rank（列秩） = row rank（行秩），整个证明不要新工具，只要这一条 $A=CR$ 加上「$R$ 的 pivot（主元） 列是 $I_r$」这一眼。
+> <span style="color:#1e8449;font-weight:bold;">[note] $A=CR$ 是「秩」的第一张身份证：</span>
+>
+> **一句话**
+> 这条注不谈压缩，只谈层级：$A=CR$ 站在定义 rank（秩）的那一层。
+> 往下到 $A=LU$、往上到 $A=U\Sigma V^T$，每一层各多买了什么。
+>
+>
+> **怎么做**
+> 先说它回答的问题。
+> 一个 $m\times n$ 的矩阵有 $mn$ 个 entry（元素），但独立的方向只有 $r$ 个。
+> $A=CR$ 把矩阵拆成两半：一半装方向，即 pivot columns（主元列）排成的 $C$。
+> 一半装坐标，即每一列相对这些方向的系数排成的 $R$。
+> rank（秩） 的定义是「column space（列空间）的 dimension（维数）」，这个定义在 $CR$ 里第一次变成可算的对象：$C$ 的列数就是那个 dimension，而 $R$ 的行数把它又数了一遍。
+> 于是 $r$ 不再是一个只能靠消元数出来的计数，而是两块矩阵的公共尺寸 $(m\times r)(r\times n)$。
+> 一个形状，不是一个数字。
+>
+> 精确陈述如下。
+> 设 $A$ 为 $m\times n$、$r=\text{rank}(A)$，令 $R$ 是 $\text{rref}(A)$ 删去全零行后得到的 $r\times n$ 矩阵，再取 $A$ 中与 $R$ 的 pivot（主元） 列编号相同的那 $r$ 列。
+> 按原顺序排成 $m\times r$ 的 $C$，则 $A=CR$，且 $R$ 的 pivot 列（在 $R$ 内部）恰好组成 $I_r$ 的列。
+> pivot（主元） 列不一定排在最前面，下面的反例里它们就是第 1 列与第 3 列。
+>
+> 直觉是字母表与文稿。
+> $C$ 的 $r$ 列是字母表，$R$ 的每一列是一篇用字母表写成的稿子：$R$ 第 $j$ 列第 $k$ 个数字，是 $A$ 第 $j$ 列在基向量 $c_k$ 上的坐标。
+> 是坐标，不是「含有几个 $c_k$」。
+> 书中 Example 4 的 $R$ 第 3 列是 $(2,2)^T$，于是 $2c_1+2c_2=(8,6,2)^T$ 正是 $A$ 的第 3 列。
+> 我逐项复算过，$CR$ 与 $A$ 的最大偏差是 $0$。
+>
+> 为什么 $C$ 必须是 pivot（主元） 列、$R$ 必须是删零行的 rref（行简化阶梯形）？
+> 两件事各管一半。
+> $C$ 管「rank 不塌」：随便取前 $r$ 列就会塌。
+> 取三列依次为 $(1,2,1)^T$、$(2,4,2)^T$、$(3,7,4)^T$ 的 $A$，它的 rank（秩） 是 2，但前两列成比例，拿它们当 $C$ 只张成一条直线。
+> 而第 3 列不在这条直线上：我实测这两列的 rank 是 1，加上第 3 列后变 2，所以任何 $R^{\prime}$ 都救不回来。
+> $R$ 管「坐标唯一」：若只要求存在某个 $R$ 使 $A=CR$，那 $C$ 可以整体乘 $c$、$R$ 整体除 $c$，坐标就不可读。
+> 把 $R$ 钉死为删零行的 rref（行简化阶梯形），pivot（主元） 列上的 $I_r$ 一举给出两件事。
+> $C$ 的列 independent（独立），以及每列坐标的唯一数字。
+>
+>
+> **验算**
+> 「$CR$ 不省存储」这件事，本节末尾那张价目表已经数过个数。
+> 这里只补它的判据：$C$ 与 $R$ 合起来 $(m+n)r$ 个数，只在 $r<mn/(m+n)$ 时少于 $mn$，$1000\times1000$ 时门槛是 $r<500$。
+> 所以 $CR$ 的价值不在省内存，而在把 rank（秩） 摆到台面上。
+> 真要靠低秩省存储，得做截断，那是 SVD 的事。
+>
+> 把三个分解并排看，就是三层楼。
+> $A=CR$ 在地下室：消元顺手就拿到，零额外代价，$C$ 的列不正交、$R$ 的行也不正交。
+> 要小心的是这份便宜有价格。
+> $C$ 的列越接近 linear dependence（线性相关），$R$ 里的坐标就越大，而重建 $A$ 时的浮点误差会被 $\kappa(C)$（$C$ 的条件数）放大。
+> 列正交时这个因子是 $1$，列几乎相关时它可以任意大。
+> $A=LU$ 在一楼：为求解服务，强制一侧单位下三角、一侧上三角。
+> 代价是要么假定不必行交换、要么多背一个 permutation（置换）$P$，约 $n^3/3$ 次运算。
+> $A=U\Sigma V^T$ 在顶楼：两侧都 orthonormal（标准正交）、系数非负且降序，代价是两次正交化，换回 Eckart–Young 意义下的最优截断。
+> 三层都在写 $A=\sum_{k=1}^{r}(\text{rank one piece})$，差别只在 piece 有多干净：$CR$ 的 piece 是斜的，$LU$ 的 piece 是三角的，SVD 的 piece 是正交的。
+>
+>
+> **接回正文**
+> - 所以书中 §I.2 末尾列五种 factorization（分解）时没有 $CR$：那五种是 $A=LU$、$A=QR$、$S=Q\Lambda Q^T$、$A=X\Lambda X^{-1}$、$A=U\Sigma V^T$，每一种的因子里都装着 eigenvalue（特征值）或 singular value（奇异值）这类内部信息，而 $CR$ 只装着两样外部可见的东西：
+>   哪些列独立、坐标是多少。
+>   $S=Q\Lambda Q^T$ 之所以必须在这张表里，并且左边写成 $S$ 而不是 $A$，是因为它把「两侧同时正交」与「对称」一次性兑换：只有对称矩阵才有正交的 eigenvector（特征向量） 矩阵，$Q^{-1}=Q^T$ 才成立；
+>   写成一般的 $A$ 就不成立，写成 $X\Lambda X^{-1}$ 才是通例。
+>
+> - 史实坐标：行简化阶梯形来自 Gauss 的消元法，Jordan 在 1888 年给出连主元上方也清零的变体。
+>   Wilhelm Jordan（1842--1899）不是代数学家而是测地学家，那篇文章出自《Handbuch der Vermessungskunde》第 3 版，语境是测量平差 —— 观测值的最小二乘归算，不是微分方程；详细的史实考证见 Althoen 与 McLaughlin, *Amer. Math. Monthly* 94 (1987) 130--142。
+>   把 $CR$ 提为第一种 factorization（分解）、并用它一步证 rank theorem（秩定理）是 Strang 的教学选择。
+>
+> - 跨课程只说一句：这套东西在 Strang 18.06 里就是消元那几讲，pivot columns（主元列）、special solutions（特解）、$R=\text{rref}$ 都在那里；在 6.042J 里它就是「选一组基则每个元素有唯一坐标」，即坐标映射 $x\mapsto Cx$ 是 injection（单射），所以 $R$
+>   的列能被唯一读出。
+>
+> - 下一条注证 column rank（列秩） = row rank（行秩），整个证明不要新工具，只要这一条 $A=CR$ 加上「$R$ 的 pivot（主元） 列是 $I_r$」这一眼。
 
 ### Column Rank = Row Rank（列秩 = 行秩）
 
@@ -520,27 +700,72 @@ R=\begin{bmatrix}1&0&2\\0&1&2\end{bmatrix}
 
 对于 data science（数据科学），重要的 factorization（分解）是 $A$ 的 "SVD"——当第一个因子 $C$ 有 $r$ 个 orthogonal columns（正交列），第二个因子 $R$ 有 $r$ 个 orthogonal rows（正交行）时。
 
-> <span style="color:#1e8449;font-weight:bold;">[note] 列秩等于行秩的两条证明路径，以及它在张量上为什么塌：</span> 这条注把 rank theorem（秩定理）证完，两条路径各走一遍，再说明这个等号依赖「矩阵只有两个指标」这个前提，换成张量就不成立。
-> 
-> 定理：对任意域上的 $m\times n$ 矩阵 $A$，column rank（列秩）等于 row rank（行秩）。它不显然，因为列住在 $\mathbb{R}^m$、行住在 $\mathbb{R}^n$，两个不同空间里的维数凭什么相等。等号的含义是：$A$ 作为线性映射 $\mathbb{R}^n\to\mathbb{R}^m$，其 image（像）的维数等于它的 transpose（转置）的 image（像）的维数。也就是说，矩阵那 $mn$ 个数字把两个空间的维数焊在一起，这是有限维线性代数最硬的一条刚性。
-> 
-> 路径一，用 $A=CR$，四步走完。第一步，取上一条注的分解 $A=CR$，$C$ 是 $m\times r$、$R$ 是 $r\times n$，$r$ 是 pivot columns（主元列）的个数，于是 column rank（列秩）等于 $r$。第二步，记 $C_i$ 为 $C$ 的第 $i$ 行，则 $A$ 的第 $i$ 行等于 $C_iR$，即 $A$ 的每一行都是 $R$ 那 $r$ 行的线性组合，故 row space（行空间）有包含关系，$A$ 的行空间落在 $R$ 的行空间里。第三步，$R$ 的 $r$ 行 independent（独立）：设 $y^TR=0$，$R$ 的主元列组成 $I_r$，只取这些列得 $y^T=0$，故 $y=0$；于是 $R$ 的行空间维数恰为 $r$，配合第二步得 row rank（行秩）不超过 $r$。第四步，把前三步原样施加到 $A^T$ 上，$A^T=R^TC^T$ 是同形状的分解，得到 $A^T$ 的行秩不超过 $A^T$ 的列秩；而 $A^T$ 的行秩就是 $A$ 的 column rank（列秩）、$A^T$ 的列秩就是 $A$ 的 row rank（行秩），所以这一步给出的正是 column rank（列秩）不超过 row rank（行秩）。两个方向的不等式合起来，等号成立。
-> 
-> 路径二，用消元，同样四步。第一步，消元的每一步是左乘一个可逆的 elementary matrix（初等矩阵）$E$；$EA$ 的行是 $A$ 的行的组合，而 $A=E^{-1}(EA)$ 给出反向包含，所以行空间不变。第二步，于是 $A$ 与 $R=\text{rref}(A)$ 有同一 row space（行空间），其维数等于 $R$ 的非零行数 $r$，直接给出 row rank（行秩）等于 $r$。第三步，同一批行运算也管列：$R=EA$ 即 $A=E^{-1}R$，$R$ 的主元列是 $I_r$ 的列，而 $E^{-1}$ 可逆，把 independent（独立）的列映成 independent（独立）的列，所以 $A$ 对应的那 $r$ 列 independent（独立）。第四步，$R$ 的每一列都是 $I_r$ 的列的组合，左乘 $E^{-1}$ 之后，$A$ 的每一列都是那 $r$ 个主元列的组合，故 column rank（列秩）也等于 $r$。
-> 
-> 还有一条更概念的走法，可当交叉检验。rank-nullity（秩-零化度）给出 $n=\dim C(A)+\dim N(A)$ 与 $m=\dim C(A^T)+\dim N(A^T)$，而 four subspaces（四个基本子空间）那幅图给出 $N(A^T)=C(A)^{\perp}$，于是 $\dim C(A^T)=m-(m-\dim C(A))=\dim C(A)$。这条走法把等号翻译成「两个 orthogonal complement（正交补）的维数互补」，比矩阵运算干净，前提是先建好内积。
-> 
-> 两条证明的关系值得点一句：路径一是构造性的，顺手给出 basis（基）；路径二是计算性的，顺手给出算法。书中先走第一条，因为 $CR$ 已经在手，不必再引入「行运算不改变行空间」这条额外引理。
-> 
-> 数值上我特意不用 SVD（奇异值分解）算 rank（秩），因为奇异值天然对称，用它验等号等于用结论验结论。改用纯分数消元数两套独立量：书中 Example 4 的 $A$，主元列数为 2、$\text{rref}$ 的非零行数为 2；我的反例 $A$（三列依次为 $(1,2,1)^T$、$(2,4,2)^T$、$(3,7,4)^T$），主元列数为 2、非零行数也为 2，两边相等。
-> 
-> 等号依赖两个前提：只有两个指标，系数在域里。换掉第一个就得到张量。对三阶 array（数组）$T$，CP rank（CP 秩）定义为写成 $\sum_{k=1}^{R}a_k\otimes b_k\otimes c_k$ 的最小 $R$。三个方向看似共享同一个 $R$，等号却会塌，机制是：矩阵的证明里 $A=CR$ 只用了一次乘法、一个求和指标，行与列共用它；而把张量按某个 mode flatten（展平）成矩阵时，$b_k\otimes c_k$ 被压成一个向量，rank（秩）会掉，掉多少取决于这组压出来的向量有多相关。
-> 
-> 我实测两个例子。$T=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ 的三个 mode（模式）展开的秩为 $(2,2,1)$；$2\times2\times2$ 的 $W$ state，即 $e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+e_2\otimes e_1\otimes e_1$，三项写出、CP rank（CP 秩）为 3，而三个展开的 rank（秩）全是 2。矩阵没有这个现象：$A$ 与 $A^T$ 的 rank（秩）由同一批 singular value（奇异值）决定，永远相等。
-> 
-> 史实坐标：CP rank（CP 秩）能超过 $\max(m,n,p)$ 的经典例子就是 Strassen 的 $W$ state（CP rank 为 3，border rank（边秩）为 2），其原文我未能一手核实；矩阵情形则从 Gauss 消元起就成立，Strang 18.06 把它放在 four subspaces（四个基本子空间）那一讲，$r$ 从 rref（行简化阶梯形）一次读出；6.042J 里它是「两个有限集等势当且仅当存在 bijection（双射）」的线性版本，coordinates（坐标）与 vectors（向量）之间的双射就是 rank（秩）对称性的离散原型。
-> 
-> 下一条该拿下的是 $A=LU$：路径二的第一步会从「引理」升级成主题，消元本身被写成一个 factorization（分解）。
+> <span style="color:#1e8449;font-weight:bold;">[note] 列秩等于行秩的两条证明路径，以及它在张量上为什么塌：</span>
+>
+> **一句话**
+> 这条注把 rank theorem（秩定理）证完，两条路径各走一遍。
+> 再说明这个等号依赖「矩阵只有两个指标」这个前提，换成张量就不成立。
+>
+>
+> **怎么做**
+> 定理：对任意域上的 $m\times n$ 矩阵 $A$，column rank（列秩）等于 row rank（行秩）。
+> 它不显然，因为列住在 $\mathbb{R}^m$、行住在 $\mathbb{R}^n$，两个不同空间里的维数凭什么相等。
+> 等号的含义是：$A$ 作为线性映射 $\mathbb{R}^n\to\mathbb{R}^m$，其 image（像）的维数等于它的 transpose（转置）的 image（像）的维数。
+> 也就是说，矩阵那 $mn$ 个数字把两个空间的维数焊在一起。
+> 这是有限维线性代数最硬的一条刚性。
+>
+> 路径一，用 $A=CR$，四步走完。
+> 1. 第一步，取上一条注的分解 $A=CR$，$C$ 是 $m\times r$、$R$ 是 $r\times n$，$r$ 是 pivot columns（主元列）的个数，于是 column rank（列秩）等于 $r$。
+> 2. 第二步，记 $C_i$ 为 $C$ 的第 $i$ 行，则 $A$ 的第 $i$ 行等于 $C_iR$，即 $A$ 的每一行都是 $R$ 那 $r$ 行的线性组合。
+>    故 row space（行空间）有包含关系，$A$ 的行空间落在 $R$ 的行空间里。
+> 3. 第三步，$R$ 的 $r$ 行 independent（独立）：设 $y^TR=0$，$R$ 的主元列组成 $I_r$，只取这些列得 $y^T=0$，故 $y=0$。
+>    于是 $R$ 的行空间维数恰为 $r$，配合第二步得 row rank（行秩）不超过 $r$。
+> 4. 第四步，把前三步原样施加到 $A^T$ 上，$A^T=R^TC^T$ 是同形状的分解，得到 $A^T$ 的行秩不超过 $A^T$ 的列秩。
+>    而 $A^T$ 的行秩就是 $A$ 的 column rank（列秩）、$A^T$ 的列秩就是 $A$ 的 row rank（行秩），所以这一步给出的正是 column rank（列秩）不超过 row rank（行秩）。
+>    两个方向的不等式合起来，等号成立。
+>
+> 路径二，用消元，同样四步。
+> 1. 第一步，消元的每一步是左乘一个可逆的 elementary matrix（初等矩阵）$E$。
+>    $EA$ 的行是 $A$ 的行的组合，而 $A=E^{-1}(EA)$ 给出反向包含，所以行空间不变。
+> 2. 第二步，于是 $A$ 与 $R=\text{rref}(A)$ 有同一 row space（行空间），其维数等于 $R$ 的非零行数 $r$，直接给出 row rank（行秩）等于 $r$。
+> 3. 第三步，同一批行运算也管列：$R=EA$ 即 $A=E^{-1}R$，$R$ 的主元列是 $I_r$ 的列。
+>    而 $E^{-1}$ 可逆，把 independent（独立）的列映成 independent（独立）的列，所以 $A$ 对应的那 $r$ 列 independent（独立）。
+> 4. 第四步，$R$ 的每一列都是 $I_r$ 的列的组合，左乘 $E^{-1}$ 之后，$A$ 的每一列都是那 $r$ 个主元列的组合，故 column rank（列秩）也等于 $r$。
+>
+> 还有一条更概念的走法，可当交叉检验。
+> rank-nullity（秩-零化度）给出 $n=\dim C(A)+\dim N(A)$ 与 $m=\dim C(A^T)+\dim N(A^T)$，而 four subspaces（四个基本子空间）那幅图给出 $N(A^T)=C(A)^{\perp}$，于是 $\dim C(A^T)=m-(m-\dim C(A))=\dim C(A)$。
+> 这条走法把等号翻译成「两个 orthogonal complement（正交补）的维数互补」。
+> 比矩阵运算干净，前提是先建好内积。
+>
+> 两条证明的关系值得点一句：路径一是构造性的，顺手给出 basis（基）。
+> 路径二是计算性的，顺手给出算法。
+> 书中先走第一条，因为 $CR$ 已经在手，不必再引入「行运算不改变行空间」这条额外引理。
+>
+>
+> **验算**
+> 数值上我特意不用 SVD（奇异值分解）算 rank（秩）。
+> 因为奇异值天然对称，用它验等号等于用结论验结论。
+> 改用纯分数消元数两套独立量：书中 Example 4 的 $A$，主元列数为 2、$\text{rref}$ 的非零行数为 2。
+> 我的反例 $A$（三列依次为 $(1,2,1)^T$、$(2,4,2)^T$、$(3,7,4)^T$），主元列数为 2、非零行数也为 2，两边相等。
+>
+> 等号依赖两个前提：只有两个指标，系数在域里。
+> 换掉第一个就得到张量。
+> 对三阶 array（数组）$T$，CP rank（CP 秩）定义为写成 $\sum_{k=1}^{R}a_k\otimes b_k\otimes c_k$ 的最小 $R$。
+> 三个方向看似共享同一个 $R$，等号却会塌。
+> 机制是：矩阵的证明里 $A=CR$ 只用了一次乘法、一个求和指标，行与列共用它。
+> 而把张量按某个 mode flatten（展平）成矩阵时，$b_k\otimes c_k$ 被压成一个向量，rank（秩）会掉，掉多少取决于这组压出来的向量有多相关。
+>
+> 我实测两个例子。
+> $T=e_1\otimes e_1\otimes e_1+e_2\otimes e_2\otimes e_1$ 的三个 mode（模式）展开的秩为 $(2,2,1)$。
+> $2\times2\times2$ 的 $W$ state，即 $e_1\otimes e_1\otimes e_2+e_1\otimes e_2\otimes e_1+e_2\otimes e_1\otimes e_1$，三项写出、CP rank（CP 秩）为 3，而三个展开的 rank（秩）全是 2。
+> 矩阵没有这个现象：$A$ 与 $A^T$ 的 rank（秩）由同一批 singular value（奇异值）决定，永远相等。
+>
+>
+> **接回正文**
+> - 史实坐标：CP rank（CP 秩）能超过 $\max(m,n,p)$ 的经典例子就是 Strassen 的 $W$ state（CP rank 为 3，border rank（边秩）为 2），其原文我未能一手核实；矩阵情形则从 Gauss 消元起就成立，Strang 18.06 把它放在 four subspaces（四个基本子空间）那一讲，$r$ 从
+>   rref（行简化阶梯形）一次读出；6.042J 里它是「两个有限集等势当且仅当存在 bijection（双射）」的线性版本，coordinates（坐标）与 vectors（向量）之间的双射就是 rank（秩）对称性的离散原型。
+>
+> - 下一条该拿下的是 $A=LU$：路径二的第一步会从「引理」升级成主题，消元本身被写成一个 factorization（分解）。
 
 ---
 
