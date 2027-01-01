@@ -1,0 +1,10 @@
+*.bak_*
+_bak_*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+_superseded/
+
+# 逐文件改稿备份（保护用，不入库）
+*.bak-*
